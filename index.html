@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقياس الخليج | هل عرض الغربة يستاهل؟</title>
+  <meta name="description" content="اختبر عرض عملك في الخليج: سيناريوهات جاهزة، مزايا العقد على الشركة، مقارنة فورية بين دولتين، وحاسبة ادخار 1 و3 و5 سنين." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="مقياس الخليج | هل عرض الغربة يستاهل؟" />
+  <meta property="og:description" content="احسب صافي ادخارك في السعودية والإمارات وقطر والكويت والبحرين وعُمان وشوف هتحوّش كام في 5 سنين." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "مقياس الخليج",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ar",
+      "description": "حاسبة تفاعلية لتكلفة المعيشة والادخار في دول مجلس التعاون الخليجي."
+    }
+  </script>
+  <!-- ضع كود Google AdSense الرسمي هنا عند التقديم أو بعد الموافقة على الحساب -->
+  <style>
+    :root {
+      --bg: #0c121d;
+      --surface: #131c2e;
+      --surface-2: #19253c;
+      --border: rgba(255,255,255,0.09);
+      --text: #f8fafc;
+      --muted: #9fb0c7;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --teal: #14b8a6;
+      --good: #22c55e;
+      --warn: #eab308;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.68;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(245, 158, 11, 0.18), transparent 60%),
+        radial-gradient(700px 380px at 10% 5%, rgba(20, 184, 166, 0.16), transparent 60%),
+        var(--bg);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 56px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 26px 20px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      background: linear-gradient(135deg, rgba(25, 37, 60, 0.95), rgba(19, 28, 46, 0.92));
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .hero h1 { margin: 10px 0 6px; font-size: 2.05rem; letter-spacing: -0.3px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { margin: 0; color: var(--muted); font-size: 1rem; max-width: 680px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: rgba(12, 18, 29, 0.72);
+      color: #e2e8f0;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .preset-btn:hover { transform: translateY(-1px); border-color: var(--gold); color: #fde68a; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .nav-links a:hover { color: var(--text); border-color: var(--teal); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b1120;
+      border-color: transparent;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; margin-bottom: 6px; font-size: 0.88rem; color: #cbd5e1; font-weight: 600; }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    select:focus, input[type="number"]:focus { border-color: var(--gold); }
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) { .perks { grid-template-columns: 1fr; } }
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .perk input { accent-color: var(--gold); width: 17px; height: 17px; cursor: pointer; }
+    .perk-note { margin-top: 8px; font-size: 0.84rem; color: #5eead4; min-height: 20px; }
+    .rate-row { display: flex; gap: 8px; }
+    .rate-row input { flex: 1; }
+    .btn-mini {
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(20,184,166,0.45);
+      background: rgba(20,184,166,0.14);
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rate-status { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+    .verdict {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .verdict-score { font-size: 1.5rem; font-weight: 900; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat .k { font-size: 0.82rem; color: var(--muted); }
+    .stat .v { font-size: 1.24rem; font-weight: 900; color: #fcd34d; margin-top: 4px; }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .horizons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    @media (max-width: 640px) { .horizons { grid-template-columns: 1fr; } }
+    .horizon {
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(245,158,11,0.12), rgba(25,37,60,0.6));
+      border: 1px solid rgba(245,158,11,0.22);
+      text-align: center;
+    }
+    .horizon strong { display: block; color: #fde68a; font-size: 1.08rem; }
+    .horizon span { font-size: 0.8rem; color: var(--muted); }
+    .bar-wrap { margin-top: 14px; height: 14px; border-radius: 999px; background: #0c121d; overflow: hidden; display: flex; }
+    .bar-save { background: var(--good); transition: width 0.3s ease; }
+    .bar-exp { background: #475569; transition: width 0.3s ease; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    @media (max-width: 640px) { .actions { grid-template-columns: 1fr; } }
+    .btn { width: 100%; padding: 12px 14px; border-radius: 12px; border: none; font-weight: 800; font-size: 0.96rem; cursor: pointer; }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0b1120; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.18); color: var(--text); }
+    .toast { text-align: center; color: #4ade80; font-size: 0.88rem; min-height: 22px; margin-top: 8px; }
+    .hidden { display: none; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .cmp-box h3 { margin: 0 0 8px; color: #fcd34d; }
+    .cmp-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.92rem; }
+    .cmp-row:last-child { border-bottom: none; }
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .guide-box h3 { margin: 0 0 6px; color: #5eead4; font-size: 1rem; }
+    .guide-box p { margin: 0 0 6px; color: #cbd5e1; font-size: 0.9rem; }
+    .guide-box p:last-child { margin: 0; color: var(--muted); font-size: 0.84rem; }
+    .ad { text-align: center; padding: 14px; border: 1px dashed rgba(245,158,11,0.35); border-radius: 14px; color: var(--muted); font-size: 0.88rem; }
+    details { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .contact-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .contact-box a { color: #fcd34d; text-decoration: none; font-weight: 700; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+    footer button { background: none; border: none; color: #fcd34d; text-decoration: underline; cursor: pointer; font-size: 0.84rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; max-width: 680px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 20px; }
+    .modal h3 { margin: 0 0 10px; color: #fcd34d; }
+    .modal p { color: #cbd5e1; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="pill">🇸🇦 🇦🇪 🇶🇦 🇰🇼 🇧🇭 🇴🇲 مقياس الخليج التفاعلي</span>
+      <h1>هل عرض الغربة <span>يستاهل</span> فعلاً؟</h1>
+      <p>جرّب سيناريوهات جاهزة بضغطة واحدة، علّم على مزايا العقد، وقارن هتحوّش كام في سنة و3 و5 سنين.</p>
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="applyPreset('SA', 1, 8000)">عازب في الرياض (8k)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('AE', 1, 16000)">محترف في دبي (16k)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('QA', 3, 18000)">أسرة في الدوحة (18k)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('KW', 1, 950)">عازب في الكويت (950)</button>
+      </div>
+    </section>
+
+    <div class="nav">
+      <div class="nav-links">
+        <a href="#sectionCalc">الحاسبة</a>
+        <a href="#guides">نبض الدول</a>
+        <a href="#faq">أسئلة</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabCalc" onclick="switchTab('calc')">حاسبة الغربة والادخار</button>
+      <button type="button" class="tab-btn" id="tabCompare" onclick="switchTab('compare')">تحدي المقارنة (دولتين)</button>
+    </div>
+
+    <div id="sectionCalc">
+      <div class="card">
+        <h2>1. ظبط عرضك</h2>
+        <div class="grid">
+          <div>
+            <label for="country">الدولة</label>
+            <select id="country" onchange="updateDefaults()">
+              <option value="SA">🇸🇦 السعودية (SAR)</option>
+              <option value="AE">🇦🇪 الإمارات (AED)</option>
+              <option value="QA">🇶🇦 قطر (QAR)</option>
+              <option value="KW">🇰🇼 الكويت (KWD)</option>
+              <option value="BH">🇧🇭 البحرين (BHD)</option>
+              <option value="OM">🇴🇲 عُمان (OMR)</option>
+            </select>
+          </div>
+          <div>
+            <label for="family">الوضع العائلي</label>
+            <select id="family" onchange="updateDefaults()">
+              <option value="1">عازب / فرد واحد</option>
+              <option value="2">زوجان</option>
+              <option value="3">أسرة (3 أفراد)</option>
+              <option value="4">أسرة (4 أفراد)</option>
+              <option value="5">أسرة كبيرة (5+)</option>
+            </select>
+          </div>
+          <div>
+            <label for="salary">الراتب الشهري (بعملة الدولة)</label>
+            <input id="salary" type="number" min="0" value="8000" oninput="calc()" />
+          </div>
+          <div>
+            <label for="egpRate">الدولار بكام جنيه مصري؟</label>
+            <div class="rate-row">
+              <input id="egpRate" type="number" min="1" step="0.1" value="50" oninput="calc()" />
+              <button type="button" class="btn-mini" id="btnFetchRate" onclick="fetchEgpRate()">تحديث حي</button>
+            </div>
+            <div class="rate-status" id="rateStatus">سعر استرشادي — اضغط «تحديث حي» لأقرب سعر.</div>
+          </div>
+        </div>
+
+        <div class="perks">
+          <label class="perk"><input type="checkbox" id="perkRent" onchange="calc()" /> السكن على الشركة</label>
+          <label class="perk"><input type="checkbox" id="perkTransport" onchange="calc()" /> المواصلات على الشركة</label>
+          <label class="perk"><input type="checkbox" id="perkInsurance" onchange="calc()" /> التأمين الصحي شامل</label>
+        </div>
+        <div class="perk-note" id="perkNote"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. مصروفاتك الشهرية (قابل للتعديل)</h2>
+        <div class="grid">
+          <div><label for="rent">الإيجار</label><input id="rent" type="number" min="0" value="2500" oninput="calc()" /></div>
+          <div><label for="food">الأكل والتموين</label><input id="food" type="number" min="0" value="1500" oninput="calc()" /></div>
+          <div><label for="transport">المواصلات / البنزين</label><input id="transport" type="number" min="0" value="600" oninput="calc()" /></div>
+          <div><label for="bills">فواتير ونت وموبايل</label><input id="bills" type="number" min="0" value="400" oninput="calc()" /></div>
+          <div><label for="other">مدارس / صحة / فسح</label><input id="other" type="number" min="0" value="500" oninput="calc()" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. الخلاصة</h2>
+        <div class="verdict">
+          <div>
+            <div style="font-size:0.82rem;color:var(--muted);">حكم المقياس</div>
+            <div class="verdict-score" id="verdictText">—</div>
+          </div>
+          <div id="ratioPill" class="pill">نسبة الادخار: —</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">المصروفات</div><div class="v" id="outExpenses">—</div><div class="s" id="outExpensesUsd">—</div></div>
+          <div class="stat"><div class="k">الادخار الشهري</div><div class="v" id="outSavings">—</div><div class="s" id="outSavingsUsd">—</div></div>
+          <div class="stat"><div class="k">بالجنيه المصري</div><div class="v" id="outEgp">—</div><div class="s">صافي شهري</div></div>
+        </div>
+
+        <div class="horizons">
+          <div class="horizon"><span id="h1Sub">خلال سنة</span><strong id="h1">—</strong></div>
+          <div class="horizon"><span id="h3Sub">خلال 3 سنين</span><strong id="h3">—</strong></div>
+          <div class="horizon"><span id="h5Sub">خلال 5 سنين</span><strong id="h5">—</strong></div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-save" id="barSave" style="width:0%"></div>
+          <div class="bar-exp" id="barExp" style="width:100%"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-gold" onclick="copyShare()">نسخ رسالة مشاركة (واتساب)</button>
+          <button type="button" class="btn btn-ghost" onclick="resetDefaults()">إعادة ضبط</button>
+        </div>
+        <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div id="sectionCompare" class="hidden">
+      <div class="card">
+        <h2>تحدي المقارنة: نفس الراتب بالدولار في دولتين</h2>
+        <div class="grid">
+          <div><label for="cmpSalaryUsd">الراتب بالدولار ($)</label><input id="cmpSalaryUsd" type="number" min="0" value="3000" oninput="calcCompare()" /></div>
+          <div>
+            <label for="cmpFam">الوضع</label>
+            <select id="cmpFam" onchange="calcCompare()">
+              <option value="1">عازب</option>
+              <option value="2">زوجان</option>
+              <option value="3">أسرة (3)</option>
+              <option value="4">أسرة (4)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cmpA">الدولة الأولى</label>
+            <select id="cmpA" onchange="calcCompare()">
+              <option value="SA">🇸🇦 السعودية</option>
+              <option value="AE" selected>🇦🇪 الإمارات</option>
+              <option value="QA">🇶🇦 قطر</option>
+              <option value="KW">🇰🇼 الكويت</option>
+              <option value="BH">🇧🇭 البحرين</option>
+              <option value="OM">🇴🇲 عُمان</option>
+            </select>
+          </div>
+          <div>
+            <label for="cmpB">الدولة الثانية</label>
+            <select id="cmpB" onchange="calcCompare()">
+              <option value="SA" selected>🇸🇦 السعودية</option>
+              <option value="AE">🇦🇪 الإمارات</option>
+              <option value="QA">🇶🇦 قطر</option>
+              <option value="KW">🇰🇼 الكويت</option>
+              <option value="BH">🇧🇭 البحرين</option>
+              <option value="OM">🇴🇲 عُمان</option>
+            </select>
+          </div>
+        </div>
+        <div class="compare-grid" id="compareOutput"></div>
+      </div>
+    </div>
+
+    <div class="card ad" id="adSlot">مساحة إعلانية (تُفعّل تلقائياً بعد ربط Google AdSense)</div>
+
+    <div class="card" id="guides">
+      <h2>نبض الدول الخليجية</h2>
+      <div class="guide-grid">
+        <div class="guide-box"><h3>🇸🇦 السعودية</h3><p>سوق ضخم ومتنوع، والفرق بين الرياض وجدة والمدن الأصغر يظهر فوراً في الإيجار.</p><p>الفيصل: بدل السكن وتأمين الأسرة.</p></div>
+        <div class="guide-box"><h3>🇦🇪 الإمارات</h3><p>رواتب جذابة، لكن السكن والرسوم في دبي وأبوظبي يختبروا ميزانيتك لو مش محسوبين.</p><p>الفيصل: قرب السكن من المواصلات.</p></div>
+        <div class="guide-box"><h3>🇶🇦 قطر</h3><p>استقرار واضح، والسكن المؤسسي أو البدلات بيفرقوا جداً في الكاش آخر الشهر.</p><p>الفيصل: تذاكر السفر وشروط التجديد.</p></div>
+        <div class="guide-box"><h3>🇰🇼 الكويت</h3><p>قوة الدينار بتدي التحويلات دفعة، مع ضرورة حساب السيارة والوقود بدقة.</p><p>الفيصل: تكلفة التنقل اليومي.</p></div>
+        <div class="guide-box"><h3>🇧🇭 البحرين</h3><p>تكلفة متوسطة نسبياً ومناسبة لمن يوازن بين الاستقرار والأسرة.</p><p>الفيصل: عقد سنوي واضح للخدمات.</p></div>
+        <div class="guide-box"><h3>🇴🇲 عُمان</h3><p>إيقاع أهدأ وتكلفة معيشية يمكن ضبطها بسهولة مع الالتزام بخطة ادخار.</p><p>الفيصل: هامش الطوارئ والتحويل.</p></div>
+      </div>
+    </div>
+
+    <div class="card" id="faq">
+      <h2>أسئلة سريعة قبل السفر</h2>
+      <details><summary>إزاي أعرف العرض كويس ولا «مقالب»؟</summary><p>قارن صافي الادخار بعد الإيجار والنت والبنزين، مش الرقم الإجمالي المكتوب في الإعلان.</p></details>
+      <details><summary>العازب ولا الأسرة؟</summary><p>المدارس والسكن يرفعوا المصروفات بسرعة، فممكن راتب متوسط يناسب عازب ولا يكفي أسرة.</p></details>
+    </div>
+
+    <div class="card" id="about">
+      <h2>من نحن</h2>
+      <p style="margin:0;color:var(--muted);">مقياس الخليج أداة تفاعلية مجانية لمقارنة تكلفة المعيشة والادخار في الخليج، وتعمل محلياً داخل متصفحك بدون حفظ بياناتك على خوادمنا.</p>
+    </div>
+
+    <div class="card" id="contact">
+      <h2>تواصل معنا</h2>
+      <div class="contact-box">البريد الإلكتروني: <a href="mailto:Hima12746@gmail.com">Hima12746@gmail.com</a></div>
+    </div>
+
+    <footer>
+      تقديرات استرشادية وليست استشارة مالية رسمية • © 2026 مقياس الخليج •
+      <button type="button" onclick="openPrivacy()">سياسة الخصوصية</button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this) closePrivacy()">
+    <div class="modal">
+      <h3>سياسة الخصوصية — مقياس الخليج</h3>
+      <p>لا نقوم بتخزين رواتبك أو مصروفاتك على خوادمنا؛ الحسابات تتم محلياً في متصفحك.</p>
+      <p>عند تفعيل <strong>Google AdSense</strong>، قد تستخدم Google وشركاؤها ملفات تعريف الارتباط لعرض إعلانات مناسبة. يمكنك إدارة تفضيلاتك من <a href="https://myadcenter.google.com/" target="_blank" rel="noopener" style="color:#fcd34d;">إعدادات إعلانات Google</a>.</p>
+      <button type="button" class="btn btn-gold" onclick="closePrivacy()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'miqyas_gulf_v3';
+    const COUNTRIES = {
+      SA: { name: 'السعودية', curr: 'ر.س', usd: 3.75, salary: 8000, rent: 2500, food: 1500, transport: 600, bills: 400, other: 500 },
+      AE: { name: 'الإمارات', curr: 'د.إ', usd: 3.67, salary: 16000, rent: 4800, food: 2000, transport: 800, bills: 600, other: 800 },
+      QA: { name: 'قطر', curr: 'ر.ق', usd: 3.64, salary: 18000, rent: 4500, food: 1900, transport: 700, bills: 550, other: 750 },
+      KW: { name: 'الكويت', curr: 'د.ك', usd: 0.31, salary: 950, rent: 280, food: 130, transport: 50, bills: 38, other: 55 },
+      BH: { name: 'البحرين', curr: 'د.ب', usd: 0.38, salary: 850, rent: 250, food: 135, transport: 55, bills: 42, other: 55 },
+      OM: { name: 'عُمان', curr: 'ر.ع', usd: 0.385, salary: 900, rent: 240, food: 130, transport: 55, bills: 40, other: 50 }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.textContent = ''; }, 2600);
+    }
+    function openPrivacy() { document.getElementById('privacyModal').classList.add('open'); }
+    function closePrivacy() { document.getElementById('privacyModal').classList.remove('open'); }
+    function switchTab(t) {
+      const calcMode = t === 'calc';
+      document.getElementById('sectionCalc').classList.toggle('hidden', !calcMode);
+      document.getElementById('sectionCompare').classList.toggle('hidden', calcMode);
+      document.getElementById('tabCalc').classList.toggle('active', calcMode);
+      document.getElementById('tabCompare').classList.toggle('active', !calcMode);
+      if (!calcMode) calcCompare();
+    }
+    function applyPreset(code, fam, salary) {
+      document.getElementById('country').value = code;
+      document.getElementById('family').value = String(fam);
+      ['perkRent','perkTransport','perkInsurance'].forEach(id => document.getElementById(id).checked = false);
+      updateDefaults();
+      document.getElementById('salary').value = salary;
+      calc();
+      showToast('تم تحميل السيناريو!');
+    }
+    function updateDefaults() {
+      const code = document.getElementById('country').value;
+      const fam = parseInt(document.getElementById('family').value, 10) || 1;
+      const c = COUNTRIES[code];
+      document.getElementById('salary').value = c.salary;
+      document.getElementById('rent').value = Math.round(c.rent * (1 + (fam - 1) * 0.25));
+      document.getElementById('food').value = Math.round(c.food * (1 + (fam - 1) * 0.55));
+      document.getElementById('transport').value = Math.round(c.transport * (1 + (fam - 1) * 0.2));
+      document.getElementById('bills').value = Math.round(c.bills * (1 + (fam - 1) * 0.15));
+      document.getElementById('other').value = Math.round(c.other * (1 + (fam - 1) * 0.25));
+      calc();
+    }
+    function saveState() {
+      try {
+        const ids = ['country','family','salary','egpRate','rent','food','transport','bills','other'];
+        const data = {};
+        ids.forEach(id => data[id] = document.getElementById(id).value);
+        data.perks = {
+          rent: document.getElementById('perkRent').checked,
+          transport: document.getElementById('perkTransport').checked,
+          insurance: document.getElementById('perkInsurance').checked
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        Object.keys(d).forEach(k => { if (k !== 'perks' && document.getElementById(k)) document.getElementById(k).value = d[k]; });
+        if (d.perks) {
+          document.getElementById('perkRent').checked = !!d.perks.rent;
+          document.getElementById('perkTransport').checked = !!d.perks.transport;
+          document.getElementById('perkInsurance').checked = !!d.perks.insurance;
+        }
+      } catch (_) {}
+    }
+    function resetDefaults() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      document.getElementById('country').value = 'SA';
+      document.getElementById('family').value = '1';
+      document.getElementById('egpRate').value = '50';
+      ['perkRent','perkTransport','perkInsurance'].forEach(id => document.getElementById(id).checked = false);
+      updateDefaults();
+      showToast('تمت إعادة الضبط.');
+    }
+    async function fetchEgpRate() {
+      const btn = document.getElementById('btnFetchRate');
+      const status = document.getElementById('rateStatus');
+      btn.disabled = true;
+      try {
+        const r = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        const j = await r.json();
+        const egp = j && j.rates && j.rates.EGP;
+        if (!egp) throw new Error();
+        const rounded = Math.round(egp * 100) / 100;
+        document.getElementById('egpRate').value = rounded;
+        status.textContent = 'محدّث: 1$ ≈ ' + rounded + ' ج.م';
+        calc();
+      } catch (_) {
+        status.textContent = 'تعذر التحديث الآن؛ السعر الحالي شغال.';
+      } finally { btn.disabled = false; }
+    }
+    function calc() {
+      const c = COUNTRIES[document.getElementById('country').value];
+      const salary = Math.max(0, parseFloat(document.getElementById('salary').value) || 0);
+      const egpRate = Math.max(1, parseFloat(document.getElementById('egpRate').value) || 50);
+
+      const rentVal = Math.max(0, parseFloat(document.getElementById('rent').value) || 0);
+      const foodVal = Math.max(0, parseFloat(document.getElementById('food').value) || 0);
+      const transportVal = Math.max(0, parseFloat(document.getElementById('transport').value) || 0);
+      const billsVal = Math.max(0, parseFloat(document.getElementById('bills').value) || 0);
+      const otherVal = Math.max(0, parseFloat(document.getElementById('other').value) || 0);
+
+      const rentCovered = document.getElementById('perkRent').checked;
+      const transportCovered = document.getElementById('perkTransport').checked;
+      const insuranceCovered = document.getElementById('perkInsurance').checked;
+
+      const savedByPerks =
+        (rentCovered ? rentVal : 0) +
+        (transportCovered ? transportVal : 0) +
+        (insuranceCovered ? Math.round(otherVal * 0.35) : 0);
+
+      const exp = Math.max(0, (rentVal + foodVal + transportVal + billsVal + otherVal) - savedByPerks);
+      const sav = salary - exp;
+      const savUsd = sav / c.usd;
+      const savEgp = savUsd * egpRate;
+      const ratio = salary > 0 ? Math.round((sav / salary) * 100) : 0;
+
+      document.getElementById('perkNote').textContent = savedByPerks > 0
+        ? `مزايا العقد وفّرت عليك ≈ ${savedByPerks.toLocaleString('ar-EG')} ${c.curr} شهرياً`
+        : 'اختر مزايا العقد لو الشركة متكفلة بالسكن أو المواصلات أو التأمين.';
+
+      document.getElementById('outExpenses').textContent = exp.toLocaleString('ar-EG') + ' ' + c.curr;
+      document.getElementById('outExpensesUsd').textContent = '≈ ' + Math.round(exp / c.usd).toLocaleString('en-US') + ' $';
+      document.getElementById('outSavings').textContent = sav.toLocaleString('ar-EG') + ' ' + c.curr;
+      document.getElementById('outSavingsUsd').textContent = '≈ ' + Math.round(savUsd).toLocaleString('en-US') + ' $';
+      document.getElementById('outEgp').textContent = Math.round(savEgp).toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('ratioPill').textContent = 'نسبة الادخار: ' + ratio + '%';
+
+      const fmtEgp = (m) => Math.round(savEgp * m).toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('h1').textContent = fmtEgp(12);
+      document.getElementById('h3').textContent = fmtEgp(36);
+      document.getElementById('h5').textContent = fmtEgp(60);
+
+      const pct = Math.max(0, Math.min(100, ratio));
+      document.getElementById('barSave').style.width = pct + '%';
+      document.getElementById('barExp').style.width = (100 - pct) + '%';
+
+      const v = document.getElementById('verdictText');
+      if (ratio >= 35) { v.textContent = '🔥 يستاهل جداً — ادخار قوي'; v.style.color = '#4ade80'; }
+      else if (ratio >= 15) { v.textContent = '👍 مقبول — بس راجع الإيجار'; v.style.color = '#fde047'; }
+      else { v.textContent = '⚠️ خطر — المصروفات هتاكل الراتب'; v.style.color = '#f87171'; }
+      saveState();
+    }
+    function calcCompare() {
+      const salUsd = Math.max(0, parseFloat(document.getElementById('cmpSalaryUsd').value) || 0);
+      const fam = parseInt(document.getElementById('cmpFam').value, 10) || 1;
+      const egpRate = Math.max(1, parseFloat(document.getElementById('egpRate').value) || 50);
+      const box = (code) => {
+        const c = COUNTRIES[code];
+        const baseExp = c.rent*(1+(fam-1)*0.25) + c.food*(1+(fam-1)*0.55) + c.transport*(1+(fam-1)*0.2) + c.bills*(1+(fam-1)*0.15) + c.other*(1+(fam-1)*0.25);
+        const savUsd = salUsd - baseExp / c.usd;
+        return `<div class="cmp-box"><h3>${c.name}</h3>
+          <div class="cmp-row"><span>المعيشة</span><strong>${Math.round(baseExp/c.usd).toLocaleString('en-US')} $</strong></div>
+          <div class="cmp-row"><span>الادخار الشهري</span><strong style="color:${savUsd>=0?'#4ade80':'#f87171'}">${Math.round(savUsd).toLocaleString('en-US')} $</strong></div>
+          <div class="cmp-row"><span>بالجنيه</span><strong>${Math.round(savUsd*egpRate).toLocaleString('ar-EG')} ج.م</strong></div></div>`;
+      };
+      document.getElementById('compareOutput').innerHTML = box(document.getElementById('cmpA').value) + box(document.getElementById('cmpB').value);
+    }
+    function copyShare() {
+      const c = COUNTRIES[document.getElementById('country').value];
+      const msg = `حسبت عرضي في ${c.name} على مقياس الخليج:\n- الادخار الشهري: ${document.getElementById('outSavings').textContent} (${document.getElementById('outEgp').textContent})\n- خلال 5 سنين: ${document.getElementById('h5').textContent}\n${location.href}`;
+      navigator.clipboard?.writeText(msg).then(() => showToast('تم نسخ رسالة واتساب!')).catch(() => showToast('تعذر النسخ.'));
+    }
+    loadState();
+    calc();
+    fetchEgpRate();
+  </script>
+</body>
+</html>
